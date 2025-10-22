@@ -7,21 +7,20 @@ public class Usuario {
 
    @Id
    @GeneratedValue(strategy = GenerationType.SEQUENCE)
-
     private int id;
     private String email;
-    @Column(unique=true)
+    // @Column(unique=true)
     private String senha;
     private String nome;
 
     public Usuario(){
 
     }
-    public Usuario(int id, String name, String email, String password) {
-        this.id = id;
-        this.name = name;
+
+    public Usuario(String nome, String email, String senha) {
+        this.nome = nome;
         this.email = email;
-        this.password = password;
+        this.senha = senha;
 
     }
     public int getId() {
