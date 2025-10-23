@@ -7,9 +7,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
+@CrossOrigin(origins = "*")
 @RestController
-@RequestMapping("login")
 public class UsuarioController {
 
     @Autowired
@@ -22,10 +23,10 @@ public class UsuarioController {
         System.out.println("Usuario salvo com sucesso");
     }
 
-    @PostMapping()
+    @PostMapping(value = "usuario/login")
     public ResponseEntity<?> login(@RequestBody Usuario user) {
 
-       Usuario findUser = usuarioRepository.findByEmail(user.getEmail());
+        Usuario findUser = usuarioRepository.findByEmail(user.getEmail());
         if (findUser == null) {
             return ResponseEntity.ok("Usuario nao encontrado");
         } else {
@@ -38,7 +39,18 @@ public class UsuarioController {
     }
 
     @GetMapping()
-    public List<Usuario> mostrar() { return usuarioRepository.findAll();}
+    public List<Usuario> listarUsuarios() {
+        return usuarioRepository.findAll();
+    }
+    @GetMapping(value = "{id}")
+    public Optional<Usuario> usuarioPorId(@PathVariable int id) {
+    return usuarioRepository.findById(id);
+    }
+    @DeleteMapping(value = "{id}")
+    public ResponseEntity<Void> deletePorId(@PathVariable int id) {
+        usuarioRepository.deleteById(id);
+        return ResponseEntity.ok().build();
+    }
 
 
 }

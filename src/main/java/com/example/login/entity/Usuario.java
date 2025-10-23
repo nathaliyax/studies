@@ -6,11 +6,11 @@ import jakarta.persistence.*;
 public class Usuario {
 
    @Id
-   @GeneratedValue(strategy = GenerationType.SEQUENCE)
+   @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-    private String email;
-    // @Column(unique=true)
     private String senha;
+    @Column(unique=true)
+    private String email;
     private String nome;
 
     public Usuario(){
